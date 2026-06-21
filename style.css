@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #f4f7fd;
+    --surface: #ffffff;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --danger: #ef4444;
+    --shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.15), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.12), transparent 30%),
+                var(--bg);
+    color: var(--text);
+}
+
+.page {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    font-size: clamp(2.2rem, 3vw, 3rem);
+    margin: 0;
+}
+
+.header p {
+    color: var(--muted);
+    margin: 1rem auto 0;
+    max-width: 640px;
+    line-height: 1.75;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.form-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.input-group {
+    display: grid;
+    gap: 0.65rem;
+}
+
+label {
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 0.95rem 1rem;
+    font: inherit;
+    background: #f8fafc;
+    color: var(--text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: rgba(79, 70, 229, 0.65);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+button {
+    border: none;
+    border-radius: 14px;
+    font: inherit;
+    cursor: pointer;
+    padding: 0.95rem 1.4rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 16px 30px rgba(79, 70, 229, 0.16);
+}
+
+.recipe-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.recipe-card {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.3rem 1.4rem;
+    border-radius: 24px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: #ffffff;
+}
+
+.recipe-info {
+    flex: 1;
+}
+
+.recipe-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.13rem;
+}
+
+.recipe-description {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.recipe-actions {
+    display: grid;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.favorite-button,
+.delete-button {
+    border: none;
+    border-radius: 14px;
+    font: inherit;
+    cursor: pointer;
+    padding: 0.7rem 0.95rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.favorite-button {
+    background: rgba(79, 70, 229, 0.08);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.favorite-button.active {
+    background: rgba(79, 70, 229, 0.16);
+    color: #312e81;
+}
+
+.delete-button {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.delete-button:hover,
+.favorite-button:hover {
+    transform: translateY(-1px);
+}
+
+.delete-button:hover {
+    background: rgba(239, 68, 68, 0.18);
+}
+
+.empty-state {
+    color: var(--muted);
+    text-align: center;
+    padding: 2rem;
+}
+
+@media (min-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+    }
+
+    .input-group.full-width {
+        grid-column: 1 / -1;
+    }
+}
